@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Memories</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HERO SECTION -->
+  <section class="memories-hero">
+    <h1>Our Sweet Memories 💖</h1>
+    <p>My Sweet Potato Galary
+    </p>
+    <a href="index.html" class="btn">Back Home</a>
+  </section>
+
+  <!-- GALLERY SECTION -->
+  <section class="memories-gallery">
+    <div class="memory-card">
+      <img src="images/project1.jpg" alt="Facetime" class="zoom-img">
+      <p class="caption">Facetime 💌</p>
+    </div>
+
+    <div class="memory-card">
+      <img src="images/project2.jpg" alt="Princess Collage" class="zoom-img">
+      <p class="caption">Princess Collage 👑</p>
+    </div>
+
+    <div class="memory-card">
+      <img src="images/project3.jpg" alt="Cosplay Event" class="zoom-img">
+      <p class="caption">Cosplay Event 🎭</p>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="">
+  </div>
+
+  <!-- JS SCRIPT -->
+  <script>
+    const images = document.querySelectorAll('.zoom-img');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    images.forEach(img => {
+      img.addEventListener('click', () => {
+        lightbox.style.display = 'flex';
+        lightboxImg.src = img.src;
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.style.display = 'none';
+      lightboxImg.src = '';
+    }
+  </script>
+
+</body>
+</html>
+
+
